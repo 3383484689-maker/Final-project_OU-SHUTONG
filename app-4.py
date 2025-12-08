@@ -93,13 +93,12 @@ LOCAL_STYLES = {
 # ---------- UI ----------
 st.title("AI Personal Style Transformer — Local Demo")
 st.write("This demo uses local image processing (Pillow + numpy).")
-st.write("本地 Demo：使用 Pillow + numpy 进行风格处理（无 API）。")
 
 col1, col2 = st.columns([1, 1])
 with col1:
-    uploaded = st.file_uploader("Upload image — 上传图片", type=["jpg", "jpeg", "png"])
-    style = st.selectbox("Choose style — 选择风格", list(LOCAL_STYLES.keys()))
-    apply_btn = st.button("Generate / 生成")
+    uploaded = st.file_uploader("Upload image", type=["jpg", "jpeg", "png"])
+    style = st.selectbox("Choose style", list(LOCAL_STYLES.keys()))
+    apply_btn = st.button("Generate")
 with col2:
     preview = st.empty()
     result_ph = st.empty()
@@ -107,15 +106,15 @@ with col2:
 if uploaded:
     try:
         img = Image.open(uploaded).convert("RGB")
-        preview.image(img, caption="Original / 原图", use_column_width=True)
+        preview.image(img, caption="Original", use_column_width=True)
     except Exception as e:
         st.error(f"Error loading image: {e}")
 
 if apply_btn:
     if not uploaded:
-        st.warning("Please upload an image first. 请先上传图片。")
+        st.warning("Please upload an image first.")
     else:
-        with st.spinner("Processing... 处理中..."):
+        with st.spinner("Processing..."):
             try:
                 img = Image.open(uploaded).convert("RGB")
                 func = LOCAL_STYLES.get(style)
